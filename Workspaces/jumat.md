@@ -1,4 +1,114 @@
 
+
+## 
+
+### Skenario 1: Satu Sesi Olahraga Tunggal
+```python
+def hitung_kalori(olahraga, durasi):
+    # Data kalori per menit untuk setiap olahraga
+    kalori_per_menit = {
+        'berlari': 10,
+        'bersepeda': 8,
+        'berenang': 12
+    }
+    
+    # Menyamakan format teks ke huruf kecil
+    olahraga_kecil = olahraga.lower()
+    
+    if olahraga_kecil in kalori_per_menit:
+        return kalori_per_menit[olahraga_kecil] * durasi
+    else:
+        return 0
+
+# --- Uji Coba Skenario 1 ---
+print("Berenang 60 menit:", hitung_kalori(durasi=60, olahraga='berenang'))   # Output: 720
+print("Berlari 15 menit:", hitung_kalori(durasi=15, olahraga='berlari'))     # Output: 150
+print("Bersepeda 20 menit:", hitung_kalori(durasi=20, olahraga='bersepeda')) # Output: 160
+```
+
+### Skenario 2: Beberapa Olahraga dengan Durasi yang Sama (`*args`)
+```python
+def total_kalori_sesi(*daftar_olahraga, durasi):
+    total_kalori = 0
+    
+    # Menghitung total kalori dari setiap olahraga menggunakan fungsi Skenario 1
+    for olahraga in daftar_olahraga:
+        total_kalori += hitung_kalori(olahraga=olahraga, durasi=durasi)
+        
+    return total_kalori
+
+# --- Uji Coba Skenario 2 ---
+print("Sesi 1 (10 menit/olahraga):", total_kalori_sesi('berenang', 'bersepeda', durasi=10))            # Output: 200
+print("Sesi 2 (5 menit/olahraga):", total_kalori_sesi('berenang', 'berlari', 'bersepeda', durasi=5))   # Output: 150
+```
+
+### Skenario 3: Beberapa Olahraga dengan Durasi Berbeda (`**kwargs`)
+```python
+def total_kalori_kustom(**daftar_olahraga):
+    total_kalori = 0
+    
+    # Mengambil nama olahraga (key) dan durasi masing-masing (value)
+    for olahraga, durasi in daftar_olahraga.items():
+        total_kalori += hitung_kalori(olahraga=olahraga, durasi=durasi)
+        
+    return total_kalori
+
+# --- Uji Coba Skenario 3 ---
+print("Sesi Kustom:", total_kalori_kustom(berenang=10, berlari=5, bersepeda=15)) # Output: 290
+```
+
+---
+
+## 2. Flowchart
+
+### Flowchart Skenario 1: `hitung_kalori(olahraga, durasi)`
+```mermaid
+flowchart TD
+    A([Mulai]) --> B[/Input: olahraga, durasi/]
+    B --> C{Cek jenis olahraga}
+    C -- "berlari" --> D[kalori_menit = 10]
+    C -- "bersepeda" --> E[kalori_menit = 8]
+    C -- "berenang" --> F[kalori_menit = 12]
+    C -- "lainnya" --> G[kalori_menit = 0]
+    D --> H[total = kalori_menit * durasi]
+    E --> H
+    F --> H
+    G --> H
+    H --> I[/Kembalikan total/]
+    I --> J([Selesai])
+```
+
+### Flowchart Skenario 2: `total_kalori_sesi(*daftar_olahraga, durasi)`
+```mermaid
+flowchart TD
+    A([Mulai]) --> B[/Input: *daftar_olahraga, durasi/]
+    B --> C[Set total_kalori = 0]
+    C --> D{Masih ada data di daftar_olahraga?}
+    D -- Ya --> E[Ambil olahraga berikutnya]
+    E --> F["kalori = hitung_kalori(olahraga, durasi)"]
+    F --> G[total_kalori += kalori]
+    G --> D
+    D -- Tidak --> H[/Kembalikan total_kalori/]
+    H --> I([Selesai])
+```
+
+### Flowchart Skenario 3: `total_kalori_kustom(**daftar_olahraga)`
+```mermaid
+flowchart TD
+    A([Mulai]) --> B[/Input: **daftar_olahraga/]
+    B --> C[Set total_kalori = 0]
+    C --> D{Masih ada item di daftar_olahraga?}
+    D -- Ya --> E[Ambil pasangan olahraga & durasi]
+    E --> F["kalori = hitung_kalori(olahraga, durasi)"]
+    F --> G[total_kalori += kalori]
+    G --> D
+    D -- Tidak --> H[/Kembalikan total_kalori/]
+    H --> I([Selesai])
+```
+
+
+
+
 # LC1 Exercise - Calorie Tracker
 
 ## 1. Versi Standar (Sesuai Nama Fungsi di Soal)

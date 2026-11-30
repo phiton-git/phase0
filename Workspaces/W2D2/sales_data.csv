@@ -1,0 +1,31 @@
+id,name,email,age,salary,department,join_date,status,sales
+1,John Doe,john.doe@email.com,28,50000,Sales,2022-01-15,active,12000
+2,JANE SMITH,jane.smith@email.com,35,65000,Marketing,2022/02/20,active,8500
+3,Bob Wilson,Bob.Wilson@email.com,,48000,Sales,2022-03-10,active,9000
+4, - Alice Brown,alice.brown@email.com,29,,HR,01-04-2022,active,5000
+5,Charlie Davis,charlie@email.com,42,72000,IT,2022-05-15,active,11000
+6,John Doe,john.doe@email.com,28,50000,Sales,2022-01-15,active,12000
+7,Eve Johnson,eve.johnson@email.com,,52000,Marketing,2022-06-20,active,
+8,Frank Miller,frank.miller@email.com,38,58000,HR,2022-07-25,,7500
+9,Grace Lee,grace.lee@email.com,31,61000,Sales,2022-08-30,active,6800
+10,Ivy Chen,ivy.chen@email.com,27,45000,IT,2022-09-15,active,6200
+11,  Jack Moore,  jack.moore@email.com  ,33,54000,Marketing,2022-10-20,inactive,
+12,Helen Scott,helen.scott@email.com,39,68000,Sales,2022-11-25,inactive,
+13,Helen Scott,helen.scott@email.com,39,68000,Sales,2022-11-25,inactive,
+14,Lisa Robinson,lisa.robinson@email.com,29,,Marketing,2023-01-15,inactive,
+15,Tommy Clark,tommy.clark@email.com,31,76000,IT,2023/02/20,active,8100
+16,Susan White,susan.white@email.com,45,N/A,Sales,01-03-2023,inactive,
+17,Mark Davis,mark.davis@email.com,,64000,HR,2023-04-25,active,3300
+18,  Nancy Taylor,  nancy.taylor@email.com  ,27,41000,Marketing,2023-05-30,inactive,
+19,Nancy Taylor,Nancy.Taylor@Email.com,27,41000,Marketing,2023-05-30,inactive,
+20,Kevin Hall,kevin.hall@email.com,36,69000,IT,2023-06-15,active,9200
+21,Betty Wilson,betty.wilson@email.com,38,71000,Sales,2023/07/20,active,10500
+22,David Garcia,david.garcia@email.com,,85000,Sales,2023/08/25,inactive,
+23,Emma Martinez,emma.martinez@email.com,26,47000,Marketing,2023-09-30,inactive,
+24,Emma Martinez,emma.martinez@email.com,26,47000,Marketing,2023-09-30,inactive,
+25,Oliver Anderson,oliver.anderson@email.com,42,92000,IT,2023-10-15,active,13400
+26,olivia thomas,olivia.thomas@email.com,34,58000,HR,01-11-2023,inactive,
+27,James Jackson,james.jackson@email.com,,62000,Sales,2023-12-20,active,7600
+28,Sarah Martin,Sarah.Martin@EMAIL.COM,29,49000,Marketing,2024/01/25,active,4500
+29,William Thompson,william.thompson@email.com,37,,IT,2024-02-10,inactive,
+30,William Thompson,william.thompson@email.com,37,79000,IT,2024-02-10,inactive,

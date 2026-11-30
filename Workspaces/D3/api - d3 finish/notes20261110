@@ -1,0 +1,280 @@
+
+======================
+instalasi awal fastAPI
+
+
+(base) live@minios:/$ conda activate h8_env
+(h8_env) live@minios:/$ pip install "fastapi[standard]"
+Collecting fastapi[standard]
+  Downloading fastapi-0.128.8-py3-none-any.whl.metadata (30 kB)
+Collecting starlette<1.0.0,>=0.40.0 (from fastapi[standard])
+  Downloading starlette-0.49.3-py3-none-any.whl.metadata (6.4 kB)
+Collecting pydantic>=2.7.0 (from fastapi[standard])
+  Using cached pydantic-2.13.5-py3-none-any.whl.metadata (110 kB)
+Requirement already satisfied: typing-extensions>=4.8.0 in ./home/live/miniconda3/envs/h8_env/lib/python3.9/site-packages (from fastapi[standard]) (4.15.0)
+Collecting typing-inspection>=0.4.2 (from fastapi[standard])
+  Using cached typing_inspection-0.4.2-py3-none-any.whl.metadata (2.6 kB)
+Collecting annotated-doc>=0.0.2 (from fastapi[standard])
+  Downloading annotated_doc-0.0.5-py3-none-any.whl.metadata (6.5 kB)
+Collecting fastapi-cli>=0.0.8 (from fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard])
+  Downloading fastapi_cli-0.0.22-py3-none-any.whl.metadata (6.5 kB)
+Collecting httpx<1.0.0,>=0.23.0 (from fastapi[standard])
+  Using cached httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting jinja2>=3.1.5 (from fastapi[standard])
+  Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting python-multipart>=0.0.18 (from fastapi[standard])
+  Using cached python_multipart-0.0.20-py3-none-any.whl.metadata (1.8 kB)
+Collecting email-validator>=2.0.0 (from fastapi[standard])
+  Downloading email_validator-2.3.0-py3-none-any.whl.metadata (26 kB)
+Collecting uvicorn>=0.12.0 (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard])
+  Downloading uvicorn-0.39.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting pydantic-settings>=2.0.0 (from fastapi[standard])
+  Downloading pydantic_settings-2.11.0-py3-none-any.whl.metadata (3.4 kB)
+Collecting pydantic-extra-types>=2.0.0 (from fastapi[standard])
+  Downloading pydantic_extra_types-2.11.1-py3-none-any.whl.metadata (4.2 kB)
+Collecting anyio (from httpx<1.0.0,>=0.23.0->fastapi[standard])
+  Using cached anyio-4.12.1-py3-none-any.whl.metadata (4.3 kB)
+Requirement already satisfied: certifi in ./home/live/miniconda3/envs/h8_env/lib/python3.9/site-packages (from httpx<1.0.0,>=0.23.0->fastapi[standard]) (2026.10.23)
+Collecting httpcore==1.* (from httpx<1.0.0,>=0.23.0->fastapi[standard])
+  Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Requirement already satisfied: idna in ./home/live/miniconda3/envs/h8_env/lib/python3.9/site-packages (from httpx<1.0.0,>=0.23.0->fastapi[standard]) (3.20)
+Requirement already satisfied: h11>=0.16 in ./home/live/miniconda3/envs/h8_env/lib/python3.9/site-packages (from httpcore==1.*->httpx<1.0.0,>=0.23.0->fastapi[standard]) (0.16.0)
+Requirement already satisfied: exceptiongroup>=1.0.2 in ./home/live/miniconda3/envs/h8_env/lib/python3.9/site-packages (from anyio->httpx<1.0.0,>=0.23.0->fastapi[standard]) (1.3.0)
+Collecting dnspython>=2.0.0 (from email-validator>=2.0.0->fastapi[standard])
+  Using cached dnspython-2.7.0-py3-none-any.whl.metadata (5.8 kB)
+Collecting typer>=0.16.0 (from fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard])
+  Downloading typer-0.23.2-py3-none-any.whl.metadata (16 kB)
+Collecting rich-toolkit>=0.14.8 (from fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard])
+  Downloading rich_toolkit-0.20.6-py3-none-any.whl.metadata (3.0 kB)
+Collecting tomli>=2.0.0 (from fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard])
+  Using cached tomli-2.5.0-py3-none-any.whl.metadata (10 kB)
+Collecting fastapi-cloud-cli>=0.1.1 (from fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard])
+  Downloading fastapi_cloud_cli-0.12.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting rignore>=0.5.1 (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard])
+  Downloading rignore-0.8.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting sentry-sdk>=2.20.0 (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard])
+  Downloading sentry_sdk-2.74.0-py3-none-any.whl.metadata (11 kB)
+Collecting fastar>=0.8.0 (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard])
+  Downloading fastar-0.12.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Collecting MarkupSafe>=2.0 (from jinja2>=3.1.5->fastapi[standard])
+  Using cached markupsafe-3.0.4-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.7.0->fastapi[standard])
+  Using cached annotated_types-0.7.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.46.5 (from pydantic>=2.7.0->fastapi[standard])
+  Using cached pydantic_core-2.46.5-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+Collecting python-dotenv>=0.21.0 (from pydantic-settings>=2.0.0->fastapi[standard])
+  Using cached python_dotenv-1.2.1-py3-none-any.whl.metadata (25 kB)
+Collecting click>=8.1.7 (from rich-toolkit>=0.14.8->fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard])
+  Using cached click-8.1.8-py3-none-any.whl.metadata (2.3 kB)
+Collecting rich>=13.7.1 (from rich-toolkit>=0.14.8->fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard])
+  Using cached rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting markdown-it-py>=2.2.0 (from rich>=13.7.1->rich-toolkit>=0.14.8->fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard])
+  Using cached markdown_it_py-3.0.0-py3-none-any.whl.metadata (6.9 kB)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in ./home/live/miniconda3/envs/h8_env/lib/python3.9/site-packages (from rich>=13.7.1->rich-toolkit>=0.14.8->fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]) (2.19.1)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.7.1->rich-toolkit>=0.14.8->fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard])
+  Using cached mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Requirement already satisfied: urllib3>=1.26.11 in ./home/live/miniconda3/envs/h8_env/lib/python3.9/site-packages (from sentry-sdk>=2.20.0->fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]) (2.6.3)
+Collecting shellingham>=1.3.0 (from typer>=0.16.0->fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard])
+  Downloading shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+Collecting httptools>=0.6.3 (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard])
+  Using cached httptools-0.9.0-cp39-cp39-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+Collecting pyyaml>=5.1 (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard])
+  Downloading pyyaml-6.0.3-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+Collecting uvloop>=0.15.1 (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard])
+  Using cached uvloop-0.23.0-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+Collecting watchfiles>=0.13 (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard])
+  Using cached watchfiles-1.1.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+Collecting websockets>=10.4 (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard])
+  Using cached websockets-15.0.1-cp39-cp39-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+Downloading fastapi-0.128.8-py3-none-any.whl (103 kB)
+Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+Downloading starlette-0.49.3-py3-none-any.whl (74 kB)
+Downloading anyio-4.12.1-py3-none-any.whl (113 kB)
+Downloading annotated_doc-0.0.5-py3-none-any.whl (5.3 kB)
+Downloading email_validator-2.3.0-py3-none-any.whl (35 kB)
+Downloading dnspython-2.7.0-py3-none-any.whl (313 kB)
+Downloading fastapi_cli-0.0.22-py3-none-any.whl (12 kB)
+Downloading fastapi_cloud_cli-0.12.0-py3-none-any.whl (27 kB)
+Downloading fastar-0.12.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (814 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 814.1/814.1 kB 1.4 MB/s  0:00:00
+Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+Downloading pydantic-2.13.5-py3-none-any.whl (472 kB)
+Downloading pydantic_core-2.46.5-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 1.8 MB/s  0:00:01
+Downloading annotated_types-0.7.0-py3-none-any.whl (13 kB)
+Downloading pydantic_extra_types-2.11.1-py3-none-any.whl (79 kB)
+Downloading pydantic_settings-2.11.0-py3-none-any.whl (48 kB)
+Downloading python_dotenv-1.2.1-py3-none-any.whl (21 kB)
+Downloading python_multipart-0.0.20-py3-none-any.whl (24 kB)
+Downloading rich_toolkit-0.20.6-py3-none-any.whl (39 kB)
+Downloading click-8.1.8-py3-none-any.whl (98 kB)
+Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+Downloading markdown_it_py-3.0.0-py3-none-any.whl (87 kB)
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Downloading rignore-0.8.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (936 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 936.0/936.0 kB 1.5 MB/s  0:00:00
+Downloading sentry_sdk-2.74.0-py3-none-any.whl (549 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 549.8/549.8 kB 798.1 kB/s  0:00:00
+Downloading tomli-2.5.0-py3-none-any.whl (14 kB)
+Downloading typer-0.23.2-py3-none-any.whl (56 kB)
+Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+Downloading typing_inspection-0.4.2-py3-none-any.whl (14 kB)
+Downloading uvicorn-0.39.0-py3-none-any.whl (68 kB)
+Downloading httptools-0.9.0-cp39-cp39-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (487 kB)
+Downloading pyyaml-6.0.3-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (750 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 750.8/750.8 kB 1.3 MB/s  0:00:00
+Downloading uvloop-0.23.0-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 1.5 MB/s  0:00:02
+Downloading watchfiles-1.1.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (457 kB)
+Downloading websockets-15.0.1-cp39-cp39-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (181 kB)
+Installing collected packages: websockets, uvloop, typing-inspection, tomli, shellingham, sentry-sdk, rignore, pyyaml, python-multipart, python-dotenv, pydantic-core, mdurl, MarkupSafe, httptools, httpcore, fastar, dnspython, click, annotated-types, annotated-doc, uvicorn, pydantic, markdown-it-py, jinja2, email-validator, anyio, watchfiles, starlette, rich, pydantic-settings, pydantic-extra-types, httpx, typer, rich-toolkit, fastapi, fastapi-cloud-cli, fastapi-cli
+Successfully installed MarkupSafe-3.0.4 annotated-doc-0.0.5 annotated-types-0.7.0 anyio-4.12.1 click-8.1.8 dnspython-2.7.0 email-validator-2.3.0 fastapi-0.128.8 fastapi-cli-0.0.22 fastapi-cloud-cli-0.12.0 fastar-0.12.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.28.1 jinja2-3.1.6 markdown-it-py-3.0.0 mdurl-0.1.2 pydantic-2.13.5 pydantic-core-2.46.5 pydantic-extra-types-2.11.1 pydantic-settings-2.11.0 python-dotenv-1.2.1 python-multipart-0.0.20 pyyaml-6.0.3 rich-15.0.0 rich-toolkit-0.20.6 rignore-0.8.1 sentry-sdk-2.74.0 shellingham-1.5.4 starlette-0.49.3 tomli-2.5.0 typer-0.23.2 typing-inspection-0.4.2 uvicorn-0.39.0 uvloop-0.23.0 watchfiles-1.1.1 websockets-15.0.1
+(h8_env) live@minios:/$ 
+
+
+
+
+============================================
+####proses terminal GIT
+
+(base) live@minios:~/Workspaces$ cd api
+(base) live@minios:~/Workspaces/api$ git init
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint:   git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint:   git branch -m <name>
+Initialized empty Git repository in /home/live/Workspaces/api/.git/
+(base) live@minios:~/Workspaces/api$ git remote add origin https://github.com/basobox/api-exercise.git
+(base) live@minios:~/Workspaces/api$ git add .
+(base) live@minios:~/Workspaces/api$ git commit -m "initial commit"
+Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: unable to auto-detect email address (got 'live@minios.(none)')
+(base) live@minios:~/Workspaces/api$   git config --global user.email "nawafi.suren@gmail.com"
+(base) live@minios:~/Workspaces/api$   git config --global user.name "basobox"
+(base) live@minios:~/Workspaces/api$ git commit -m "initial commit"
+[master (root-commit) 8f4ed03] initial commit
+ 10 files changed, 258 insertions(+)
+ create mode 100644 __pycache__/main.cpython-39.pyc
+ create mode 100644 main (copy 1).py
+ create mode 100644 main (copy 2).py
+ create mode 100644 main (copy 3).py
+ create mode 100644 main (copy 4).py
+ create mode 100644 main.py
+ create mode 100644 mock-employees.csv
+ create mode 100644 package.json
+ create mode 100644 requirements.txt
+ create mode 100644 vercel.json
+(base) live@minios:~/Workspaces/api$ git push
+fatal: The current branch master has no upstream branch.
+To push the current branch and set the remote as upstream, use
+
+    git push --set-upstream origin master
+
+To have this happen automatically for branches without a tracking
+upstream, see 'push.autoSetupRemote' in 'git help config'.
+
+(base) live@minios:~/Workspaces/api$ git push --set-upstream origin master
+Enumerating objects: 13, done.
+Counting objects: 100% (13/13), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (10/10), done.
+Writing objects: 100% (13/13), 3.04 KiB | 3.04 MiB/s, done.
+Total 13 (delta 4), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (4/4), done.
+To https://github.com/basobox/api-exercise.git
+ * [new branch]      master -> master
+branch 'master' set up to track 'origin/master'.
+(base) live@minios:~/Workspaces/api$ 
+
+
+====================
+
+
+11/10/26 4:17 AM
+
+11/10/26 4:17 AM
+
+(base) live@minios:~/Workspaces$ cd api
+(base) live@minios:~/Workspaces/api$ git init
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint:   git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint:   git branch -m <name>
+Initialized empty Git repository in /home/live/Workspaces/api/.git/
+(base) live@minios:~/Workspaces/api$ git remote add origin https://github.com/basobox/api-exercise.git
+(base) live@minios:~/Workspaces/api$ git add .
+(base) live@minios:~/Workspaces/api$ git commit -m "initial commit"
+Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: unable to auto-detect email address (got 'live@minios.(none)')
+(base) live@minios:~/Workspaces/api$   git config --global user.email "nawafi.suren@gmail.com"
+(base) live@minios:~/Workspaces/api$   git config --global user.name "basobox"
+(base) live@minios:~/Workspaces/api$ git commit -m "initial commit"
+[master (root-commit) 8f4ed03] initial commit
+ 10 files changed, 258 insertions(+)
+ create mode 100644 __pycache__/main.cpython-39.pyc
+ create mode 100644 main (copy 1).py
+ create mode 100644 main (copy 2).py
+ create mode 100644 main (copy 3).py
+ create mode 100644 main (copy 4).py
+ create mode 100644 main.py
+ create mode 100644 mock-employees.csv
+ create mode 100644 package.json
+ create mode 100644 requirements.txt
+ create mode 100644 vercel.json
+(base) live@minios:~/Workspaces/api$ git push
+fatal: The current branch master has no upstream branch.
+To push the current branch and set the remote as upstream, use
+
+    git push --set-upstream origin master
+
+To have this happen automatically for branches without a tracking
+upstream, see 'push.autoSetupRemote' in 'git help config'.
+
+(base) live@minios:~/Workspaces/api$ git push --set-upstream origin master
+Enumerating objects: 13, done.
+Counting objects: 100% (13/13), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (10/10), done.
+Writing objects: 100% (13/13), 3.04 KiB | 3.04 MiB/s, done.
+Total 13 (delta 4), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (4/4), done.
+To https://github.com/basobox/api-exercise.git
+ * [new branch]      master -> master
+branch 'master' set up to track 'origin/master'.
+(base) live@minios:~/Workspaces/api$ 

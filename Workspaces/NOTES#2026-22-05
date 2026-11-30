@@ -1,0 +1,160 @@
+INSERT INTO public.bikeshare_trips(
+    trip_id, subscriber_type, bike_id, bike_type, start_time, start_station_id, start_station_name, end_station_id, end_station_name, duration_minutes)
+    VALUES 
+    (9999999, 'public_bike', 456, 'electric', '2026-11-01', 1, 'station A', 10, 'station B', 10),
+    (99999998, 'public_bike', 456, 'electric', '2026-11-01', 2, 'station A', 11, 'station B', 25),
+    (99999997, 'private_bike', 456, 'electric', '2026-11-01', 1, 'station A', 10, 'station B', 5),
+    (99999996, 'public_bike', 456, 'electric', '2026-11-01', 3, 'station A', 20, 'station B', 20),
+    (99999995, 'private_bike', 456, 'electric', '2026-11-01', 3, 'station A', 15, 'station B', 70);
+
+
+select  * from bikeshare_trips
+
+-- change data type
+alter table bikeshare_trips
+alter column duration_minutes type text;  
+-- alter tidak bisa sembarangan di eksekusi, 
+-- kalo ada tema, akan mengganggu anggota team lain
+-- string=text,char,varchar
+-- baris diatas satu kesatuan, tidak bisa sebagian, hanya menjalankan satu baris
+
+-- KALO alter DARI text ke int
+-- makan pake USING duration_minutes::integer 
+alter table bikeshare_trips
+alter column duration_minutes type int;  
+-- ini ERROR
+
+alter table bikeshare_trips 
+alter column duration_minutes 
+	type integer 
+	using duration_minutes::int;
+-- maka akan berubah dari TEXT(sebelumnya) menjadi INTEGER
+
+select duration_minutes from bikeshare_trips;
+
+
+
+-- change data type / casting ### perubahan sementara
+select cast(duration_minutes as integer) from bikeshare_trips;
+
+
+-- left /right
+select 
+	left(start_station_name, 3), 
+	right(start_station_name,3),
+	start_station_name
+from bikeshare_trips;
+
+
+-- substr
+select 
+	substr(start_station_name, 3,5), 
+	start_station_name
+from bikeshare_trips;
+
+-- trim
+select 
+	trim(leading 'sta' from start_station_name), 
+	start_station_name
+from bikeshare_trips;
+
+-- concat
+-- menggabungkan data 
+select 
+	start_station_name,
+	end_station_name,
+	concat('dari : ',start_station_name, ' ke : ', end_station_name)
+from bikeshare_trips;
+
+select 
+	start_station_name,
+	end_station_name,
+	concat('dari : ', start_time, start_station_name, ' ke : ', end_station_name)
+from bikeshare_trips;
+
+
+-- upper & lower
+select
+	upper(start_station_name),
+	lower(start_station_name)
+from bikeshare_trips;
+
+
+-- extract
+select 
+	start_time,
+	extract(year from start_time)
+from bikeshare_trips;
+ 
+-- ini semuanya FUNCTION - FUNCTION DI SQL 
+-- dan banyak lagi FUNCITON LAINNYA
+-- 
+
+-- tampilkan data di tanggal 5 nov 2026
+select * 
+from bikeshare_trips
+--where start_time = '2026-11-05'    --1 filter
+where extract(year from start_time) = 2026 and
+	extract(month from start_time) = 11 and
+	extract(day from start_time) = 5
+
+	
+-- tampilkan rata2(avg) durasi
+select avg(duration_minutes)  --string
+from bikeshare_trips
+-- ini akan error karena string tidak dapat untuk AVG,
+-- maka bisa pake alter / casting
+
+select (duration_minutes)
+from bikeshare_trips   -- ini awalnya tipe (text)
+
+select avg(cast(duration_minutes as int))
+from bikeshare_trips
+
+
+-- CASE (case when end)
+-- untuk handling conditional
+-- beda dengan WHERE, CASE hanya untuk tampilan
+select 
+	duration_minutes,
+	case
+		when duration_minutes < 10 then 'Short'
+		else 'Long'
+	end
+from bikeshare_trips
+-- ada error, karena tipe nya 'text'
+
+select 
+	duration_minutes,
+	case
+		when cast(duration_minutes as int) < 10 then 'Short'
+		else 'Long'
+	end
+from bikeshare_trips
+-- pake casting karena tipenya "text"
+
+
+select 
+	duration_minutes,
+	case
+		when cast(duration_minutes as int) < 10 then 'Short'
+		when cast(duration_minutes as int) between 10 and 50 then 'Medium'
+		else 'Long'
+	end,
+	case
+		when cast(duration_minutes as int) < 10 then 'S'
+		when cast(duration_minutes as int) between 10 and 50 then 'M'
+		else 'L'
+	end
+from bikeshare_trips
+
+
+-- SUBQUERY
+select *
+from bikeshare_trips
+where cast(duration_minutes as int) > (
+	select avg(cast(duration_minutes as int))
+	from bikeshare_trips
+)
+
+

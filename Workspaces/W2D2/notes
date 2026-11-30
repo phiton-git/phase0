@@ -1,0 +1,87 @@
+Untuk GC2 harus teliti membaca instruksi soalnya ya, 
+karena nanti penilaiannya sesuai dengan yang ada disitu. 
+Kemudian untuk bagian normalisasi, 
+saranku mending bikin rancangannya dulu entah di-coret2 manual atau 
+pake google sheet seperti di kelas kemarin juga boleh, 
+supaya lebih kebayang pas nanti mau bikin kodingan nya.
+Cheers ges! ditunggu juga ya untuk nilai LC1 dan GC1
+
+======
+
+Kisi-kisi LC2
+DQL query
+   - Group by dan Aggregation Function (X❌ Window Function)
+   - Sub-query
+   - Pandas DataFrame
+   - Looping dan Conditional pada DataFrame
+   - Pandas Query
+   - Pemrosesan tipe data Datetime (extract, date_diff, date_add) pada DQL dan Pandas
+
+Untuk latihannya bisa cek email/notif github masing2 ya untuk akses ke repository
+
+Mekanisme LC2
+   - Clone repository seperti biasa
+   - Buka folder hasil clone di vscode
+   - Karena dataset nya dari bigquery, jadi wajib "ngoding" nya menggunakan colab (tetep ikutin instruksi soal kaya biasa, baca dengan teliti 😁 )
+   - Kalau udah selesai, colabnya di download -> simpen di folder (step 2) tadi
+   - Lakukan git add, commit, push kaya biasa
+
+Notes
+di LC2 akan disediakan code template buat connect ke bigquery
+cara buat connect ke bigquery bisa dilihat di sini -> Section D, sesuai dengan yang sudah pernah dijelaskan di lecture rabu siang
+ 
+Google Colab
+Image
+
+https://www.kaggle.com/basobox
+
+
+
+https://console.cloud.google.com/bigquery?project=my-project-1234-274907&ws=!1m6!1m5!16m3!1m1!1smy-project-1234-274907!3e6!23sTREE_NODE_SELECTION
+
+https://colab.research.google.com/drive/1MFh28jpMGbiif8z4FHRuIqSTz19TYr5L#scrollTo=oJRcB33qMMgP
+
+
+https://colab.research.google.com/github/FTDS-learning-materials/phase-0/blob/v2.4/w2/P0W2D3PM%20-%20Relational%20Database%20and%20Queries%20-%20Google%20BigQuery.ipynb#scrollTo=7USYRpjQwiYC
+
+https://github.com/FTDS-learning-materials/phase-0/blob/main/src/Kisi2_P0_LC2_bike_rent.csv
+
+https://www.kode.id/courses/take/full-time-data-analytics-phase-0/pdfs/46908569-day-2-am-data-processing-using-pandas-and-python-scripting
+
+
+Query SQL yang Anda tulis digunakan untuk menghitung berapa banyak pasien yang memiliki nama depan yang sama, lalu menampilkan nama-nama yang jumlahnya lebih dari 30, diurutkan dari yang paling banyak.
+Berikut adalah penjelasan mengenai COUNT(*) beserta fungsi dari setiap klausul (GROUP BY, HAVING, ORDER BY) yang Anda tanyakan:
+
+1. Apa maksud dari COUNT(*)?
+
+COUNT(*) berfungsi untuk menghitung total jumlah baris (data) yang ada di dalam sebuah tabel atau kelompok data.
+• Dalam kueri Anda, karena dikombinasikan dengan GROUP BY, COUNT(*) akan menghitung berapa kali setiap nama depan (first_name) muncul di tabel pasien.
+• Jadi, jika nama "Ahmad" muncul 35 kali di tabel, maka COUNT(*) untuk "Ahmad" adalah 35.
+
+2. Fungsi Komponen SQL Lainnya
+
+
+Komponen	Fungsi Utama	Kegunaan dalam Kueri Anda
+
+GROUP BY	Mengelompokkan baris data yang memiliki nilai yang sama ke dalam satu grup.	Mengelompokkan semua pasien berdasarkan first_name mereka, sehingga nama yang sama akan berkumpul menjadi satu kelompok.
+
+HAVING	Menyaring atau memfilter data setelah data tersebut dikelompokkan oleh GROUP BY. (Mirip fungsi WHERE, tapi khusus untuk fungsi agregat seperti COUNT, SUM, AVG).	Hanya menampilkan kelompok nama depan yang jumlahnya lebih dari 30 pasien (> 30). Nama yang jumlahnya 30 atau kurang akan disembunyikan.
+
+ORDER BY	Mengurutkan hasil baris data berdasarkan kolom tertentu.	Mengurutkan hasil akhir berdasarkan jumlah pasien terbanyak secara menurun (DESC / Descending), dari nama yang paling populer ke yang lebih sedikit.
+
+
+Kesimpulan Alur Kerja Kueri Anda:
+
+1. FROM patients: Sistem mengambil data dari tabel pasien.
+2. GROUP BY first_name: Sistem mengelompokkan pasien berdasarkan nama depan mereka.
+3. COUNT(*): Sistem menghitung berapa orang yang ada di setiap kelompok nama tersebut.
+4. HAVING count(*) > 30: Sistem membuang kelompok nama yang jumlah anggotanya 30 orang atau kurang.
+5. ORDER BY COUNT(*) DESC: Sistem menampilkan hasilnya dengan urutan dari jumlah pasien terbanyak ke yang paling sedikit.
+Jika Anda ingin mendalami kueri ini lebih lanjut, beri tahu saya:
+• Apakah Anda ingin melihat contoh hasil output (tabel simulasi) dari kueri ini agar lebih terbayang?
+• Apakah Anda ingin tahu cara mengubah kueri ini untuk mencari nama yang paling unik (jumlah paling sedikit)?
+
+
+
+
+https://biztechacademy.id/query-sql-data-analyst/

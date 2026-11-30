@@ -1,0 +1,81 @@
+-- CREATE
+
+-- buat tabel campus
+CREATE TABLE campus(
+	id SERIAL PRIMARY KEY,
+	name VARCHAR(20),
+	batch VARCHAR(20),
+	start_date DATE
+);
+
+-- tabel student
+CREATE TABLE students (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(50),
+    age INTEGER,
+    campus_id INTEGER,
+    total_grade FLOAT,
+    CONSTRAINT fk_campus FOREIGN KEY (campus_id) REFERENCES campus(id)
+);
+
+DROP TABLE students;
+DROP TABLE campus;
+
+-- ALTER: mengubah struktur (table, column)
+-- tambahkan kolom email ke students
+ALTER TABLE students 
+ADD COLUMN email VARCHAR(100);
+
+-- hapus kolom email dari table students
+ALTER TABLE students
+DROP COLUMN email;
+
+-- ubah nama kolom name di table campus
+ALTER TABLE campus
+RENAME COLUMN name TO campus_name;
+
+-- INSERT: masukin data ke tabel
+-- Insert data into the `campus` table
+INSERT INTO campus (campus_name, batch, start_date)
+VALUES
+    ('Remote', 'RMT-1', '2023-01-01'),
+    ('Jakarta', 'HCK-2', '2023-02-01'),
+    ('BSD', 'BSD-4', '2023-03-01'),
+    ('Surabaya', 'SUB-1', '2023-04-01'),
+    ('Singapore', 'SIN-1', '2023-05-01');
+
+-- lihat isi tabel
+SELECT * FROM campus;
+
+-- Insert data into the `students` table
+INSERT INTO students (name, age, campus_id, total_grade)
+VALUES
+    ('Rafif Iman', 20, 8, 85.5);
+	
+INSERT INTO students (name, age, campus_id, total_grade)
+VALUES
+    ('Rafif Iman', 20, 1, 85.5),
+    ('Hana Arisona', 21, 2, 90.2),
+    ('Raka Purnomo', 19, 1, 78.9),
+    ('Danu Irfansyah', 20, 3, 92.7),
+    ('Rachman Ardhi', 22, 2, 88.1);
+
+SELECT * FROM students;
+
+
+
+select * form campus;
+-- mau hapus data campus singapore
+DELETE FORM campus
+WHERE ID = 5;
+
+
+-- Explain a SQL query
+EXPLAIN SELECT students.name, students.age, campus.campus_name
+FROM students
+JOIN campus ON students.campus_id = campus.id
+WHERE campus.campus_name = 'Jakarta';
+
+
+
+https://www.w3schools.com/sql/
